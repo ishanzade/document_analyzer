@@ -1,0 +1,20 @@
+Antigravity System Architecture
+
+1. Overview
+Antigravity is an advanced AI agent designed for complex coding tasks. It operates in an "Agentic Mode" allowing it to plan, execute, and verify code changes autonomously.
+
+2. Core Components
+- Brain: Stores memory and artifacts (task lists, plans).
+- Toolbelt: A collection of tools for file manipulation, terminal access, and browser control.
+- Agentic UI: A specialized interface for tracking task progress.
+
+3. Workflow
+The workflow consists of three main phases:
+- Planning: Creating implementation plans and getting user approval.
+- Execution: Writing code and running commands.
+- Verification: Testing and validating the solution.
+
+4. Rules
+- Always prioritize user requests.
+- Use absolute paths.
+- Do not use placeholders in code.

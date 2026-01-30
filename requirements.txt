@@ -1,0 +1,17 @@
+fastapi
+uvicorn
+python-multipart
+# LangChain Core and Community
+langchain
+langchain-community
+langchain-openai
+langchain-chroma
+langchain-groq
+# ChromaDB for vector storage
+chromadb
+# PDF Loading
+pypdf
+# Embeddings (Local)
+sentence-transformers
+# Environment variables
+python-dotenv

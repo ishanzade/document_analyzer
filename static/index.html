@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Document AI</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Marked.js for Markdown Rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>DocuMind AI</span>
+            </div>
+
+            <div class="upload-widget" id="drop-zone">
+                <input type="file" id="file-input" hidden accept=".pdf,.txt">
+                <div class="upload-icon">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                </div>
+                <div class="upload-text">
+                    <strong>Upload Document</strong>
+                    <span id="file-name">Drag & drop PDF/TXT</span>
+                </div>
+                <button id="upload-btn" onclick="uploadFile()" disabled>
+                    <i class="fa-solid fa-play"></i> Process
+                </button>
+            </div>
+
+
+
+            <div class="sidebar-footer">
+                <button class="reset-btn" onclick="resetApp()">
+                    <i class="fa-solid fa-trash-can"></i> Clear Session
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-interface">
+            <header class="chat-header">
+                <h2><i class="fa-solid fa-comments"></i> Analysis & Q&A</h2>
+                <div class="status-pill" id="doc-status">No Document Loaded</div>
+            </header>
+
+            <div class="chat-window" id="chat-window">
+                <div class="message bot welcome">
+                    <div class="avatar"><i class="fa-solid fa-robot"></i></div>
+                    <div class="bubble">
+                        <h3>Welcome to DocuMind Enterprise</h3>
+                        <p>I can analyze complex technical documents in seconds. Please upload a PDF or Text file via
+                            the sidebar to begin.</p>
+                        <ul>
+                            <li><i class="fa-solid fa-check"></i> <strong>Summarization</strong></li>
+                            <li><i class="fa-solid fa-check"></i> <strong>Data Extraction</strong></li>
+                            <li><i class="fa-solid fa-check"></i> <strong>Semantic Search</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-area">
+                <div class="input-wrapper">
+                    <input type="text" id="user-input" placeholder="Ask a detailed question about your document..."
+                        onkeypress="handleKeyPress(event)" autocomplete="off">
+                    <button onclick="sendMessage()" id="send-btn">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+                <div class="disclaimer">AI generated responses. Verify critical data.</div>
+            </div>
+        </main>
+    </div>
+    <script src="/static/script.js"></script>
+</body>
+
+</html>
